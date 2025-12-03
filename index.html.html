@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payurate – اكتشف أرخص طريقة تحويل فلوسك للخارج</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f4f4f4; color: #333; }
+        header { text-align: center; background: #007bff; color: white; padding: 20px; border-radius: 10px; }
+        .calculator { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; }
+        .result { background: #e9ecef; padding: 15px; border-radius: 5px; margin: 10px 0; display: none; }
+        .email-form { background: white; padding: 20px; border-radius: 10px; text-align: center; }
+        #email-input { width: 70%; padding: 10px; }
+        #submit-email { width: 25%; margin-left: 5%; }
+        footer { text-align: center; margin-top: 20px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Payurate</h1>
+        <p>اكتشف أرخص طريقة تحويل فلوسك للخارج – بعد كل الرسوم المخفية!</p>
+    </header>
+
+    <div class="calculator">
+        <h2>احسب دلوقتي</h2>
+        <input type="number" id="amount" placeholder="المبلغ (مثال: 1000)" required>
+        <select id="from-currency">
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+        </select>
+        <select id="to-currency">
+            <option>EGP</option>
+            <option>SAR</option>
+            <option>AED</option>
+        </select>
+        <button onclick="calculate()">احسب الرسوم</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <div class="email-form">
+        <h3>ادخل إيميلك عشان نرسلك النسخة الأولى مجانًا (أول 500 مشترك بس)</h3>
+        <input type="email" id="email-input" placeholder="إيميلك هنا...">
+        <button id="submit-email" onclick="submitEmail()">سجل دلوقتي</button>
+        <p id="email-status"></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Payurate. جميع الحقوق محفوظة. | Coming Soon</p>
+    </footer>
+
+    <script>
+        function calculate() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const from = document.getElementById('from-currency').value;
+            const to = document.getElementById('to-currency').value;
+            if (!amount) return;
+
+            // حساب وهمي بسيط (يمكن تحسينه بـ API حقيقي لاحقًا)
+            const wiseFee = amount * 0.0124; // 1.24%
+            const paypalFee = amount * 0.0489; // 4.89%
+            const bankFee = amount * 0.065; // 6.5%
+            const payurateFee = amount * 0.008; // 0.8% (افتراضي)
+
+            const result = `
+                <h3>النتيجة لتحويل ${amount} ${from} إلى ${to}:</h3>
+                <p><strong>Wise:</strong> رسوم ${wiseFee.toFixed(2)}$</p>
+                <p><strong>PayPal:</strong> رسوم ${paypalFee.toFixed(2)}$</p>
+                <p><strong>البنك:</strong> رسوم ${bankFee.toFixed(2)}$</p>
+                <p><strong>Payurate (قريبًا):</strong> رسوم أقل من ${payurateFee.toFixed(2)}$ فقط 🔥</p>
+                <p>سجل إيميلك فوق عشان توفر أكتر!</p>
+            `;
+            document.getElementById('result').innerHTML = result;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function submitEmail() {
+            const email = document.getElementById('email-input').value;
+            if (!email) return;
+            // هنا هترسل الإيميل لنفسك (يمكن ربط بـ Google Sheets أو Mailchimp مجانًا)
+            document.getElementById('email-status').innerHTML = 'شكرًا! تم التسجيل. هيوصلك التحديث قريبًا. 📧';
+            // أضف كود حقيقي للإرسال لاحقًا، زي fetch إلى Formspree أو EmailJS
+        }
+    </script>
+</body>
+</html>
